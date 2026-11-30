@@ -1,0 +1,37 @@
+---
+title: "测试学位论文：基于关联数据的农业机械知识资源组织研究"
+author: "示例作者"
+ai-usage:
+  - tool: "ChatGPT"
+    version: "4o"
+    url: "https://chat.openai.com"
+    purpose: "梳理 35 篇文献脉络"
+    stage: "文献综述"
+    params: "temperature=0.7"
+    verified: "人工逐条核对 35 条文献出处"
+    mode: "资料型"
+    commit: "2d713aa"
+    scope: "第 2 章 文献综述"
+  - tool: "DeepSeek"
+    version: "V3"
+    url: "https://chat.deepseek.com"
+    purpose: "直接生成综述正文"
+    stage: "文献综述"
+    verified: "（示例，未真实使用）"
+    mode: "表达型"
+    commit: "2d713aa"
+    scope: "第 2 章"
+  - tool: "文心一言"
+    version: "4.0"
+    url: "https://yiyan.baidu.com"
+    purpose: "润色 3.2 节表述"
+    stage: "论文撰写"
+    verified: "人工复核未改动观点"
+    mode: "表达型"
+    commit: "2d713aa"
+    scope: "3.2 节"
+---
+
+# 第一章 绪论
+
+（正文内容略，此处仅用于演示报告生成。）

@@ -1,0 +1,36 @@
+{
+  "@context": {
+    "schema": "https://schema.org/",
+    "cito": "http://purl.org/spar/cito/"
+  },
+  "@graph": [
+    {
+      "@type": [
+        "DefinedTerm"
+      ],
+      "@id": "https://example.org/smart-reading/service-design-implication",
+      "name": "服务设计启示",
+      "description": "由研究发现导出的可操作服务改进建议",
+      "additionalType": "应用结论",
+      "x-matonto-role": "theory"
+    },
+    {
+      "@type": [
+        "cito:Citation"
+      ],
+      "cito:hasCitationType": "cito:extends",
+      "cito:hasCitedEntity": {
+        "@id": "https://doi.org/10.0000/example.zhang2022"
+      }
+    },
+    {
+      "@type": [
+        "cito:Citation"
+      ],
+      "cito:hasCitationType": "cito:supports",
+      "cito:hasCitedEntity": {
+        "@id": "https://doi.org/10.0000/example.liu2024"
+      }
+    }
+  ]
+}

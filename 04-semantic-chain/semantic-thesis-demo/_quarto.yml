@@ -1,0 +1,27 @@
+project:
+  type: book
+
+bibliography: references.bib
+
+book:
+  title: "高校图书馆智慧阅读服务用户满意度研究"
+  subtitle: "教学示范论文（数据为演示性，非真实研究）"
+  author: "袁润"
+  date: "2026"
+  chapters:
+    - index.qmd
+    - chapters/01-intro.qmd
+    - chapters/02-literature.qmd
+    - chapters/03-method.qmd
+    - chapters/04-result.qmd
+    - chapters/05-discussion.qmd
+    - chapters/06-conclusion.qmd
+    - chapters/references.qmd
+
+format:
+  html:
+    toc: true
+    code-fold: true
+
+filters:
+  - matonto

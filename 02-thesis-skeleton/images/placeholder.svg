@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="300" viewBox="0 0 600 300">
+  <rect width="600" height="300" fill="#f5f7fa"/>
+  <rect x="60" y="60" width="480" height="180" fill="#e8eef5" stroke="#4a6fa5" stroke-width="2"/>
+  <text x="300" y="150" text-anchor="middle" font-size="24" fill="#2c3e50">示例图（教学占位）</text>
+  <text x="300" y="190" text-anchor="middle" font-size="16" fill="#5a6c7d">替换成你的真实图表</text>
+</svg>

@@ -1,0 +1,128 @@
+---
+title: "数据与图表：第 6 章实操点可运行版"
+author: "示例作者"
+date: "2026-11-30"
+format:
+  html: default
+  docx: default
+params:
+  group: "26-35"
+---
+
+## 6.2 一个最小的 R 代码块
+
+教材里写成 `{{r}}` 的**展示块**，在这里换成真正的 `{r}`——渲染时会执行。数据是 200 行虚构问卷，固定种子生成。
+
+```{r}
+#| label: setup-locale
+#| include: false
+# Windows 下 R 若以 C locale 启动，无法解析中文标识符；此处切到中文 locale。
+try(Sys.setlocale("LC_CTYPE", "Chinese"), silent = TRUE)
+```
+
+```{r}
+#| label: load-survey
+#| message: false
+library(tidyverse)
+library(knitr)      # kable() 所在包，教材散见处未显式加载，这里补齐
+survey <- read_csv("survey.csv")
+head(survey)
+```
+
+## 6.4 从数据生成简单表（kable）
+
+```{r}
+#| label: tbl-describe
+#| tbl-cap: "主要变量的描述统计"
+survey |>
+  summarise(
+    使用频率均值 = mean(freq, na.rm = TRUE),
+    使用频率标准差 = sd(freq, na.rm = TRUE),
+    满意度均值 = mean(satisfaction, na.rm = TRUE),
+    满意度标准差 = sd(satisfaction, na.rm = TRUE)
+  ) |>
+  kable(digits = 2)
+```
+
+## 6.4 三线表（flextable）
+
+```{r}
+#| label: tbl-booktabs
+#| tbl-cap: "主要变量的三线表"
+survey |>
+  summarise(
+    使用频率均值 = mean(freq, na.rm = TRUE),
+    满意度均值 = mean(satisfaction, na.rm = TRUE)
+  ) |>
+  flextable::flextable() |>
+  flextable::theme_booktabs()
+```
+
+## 6.4 从 Excel 读入（readxl）
+
+工作表名 `清洗后`，对应教材的 `read_excel("data/survey.xlsx", sheet = "清洗后")`。列名为中文，与教材逐字一致。
+
+```{r}
+#| label: tbl-excel
+#| tbl-cap: "分性别的主要变量均值"
+library(readxl)
+raw <- read_excel("data/survey.xlsx", sheet = "清洗后")
+
+raw |>
+  group_by(性别) |>
+  summarise(
+    人数 = n(),
+    满意度均值 = mean(满意度, na.rm = TRUE),
+    使用频率均值 = mean(使用频率, na.rm = TRUE)
+  ) |>
+  flextable::flextable() |>
+  flextable::theme_booktabs() |>
+  flextable::colformat_double(digits = 2)
+```
+
+## 6.5 从数据现场画图（ggplot2）
+
+改 `survey.csv` 里的数字、重渲一次，这张图会跟着变——这就是「图由数据生成」。
+
+```{r}
+#| label: fig-satisfaction
+#| fig-cap: "满意度得分的柱状分布图"
+#| fig-width: 6
+#| fig-height: 4
+survey |>
+  ggplot(aes(x = satisfaction)) +
+  geom_bar(fill = "steelblue") +
+  labs(x = "满意度（1–5 分）", y = "人数")
+```
+
+## 6.6 干净的结果表（echo: false）
+
+```{r}
+#| echo: false
+#| message: false
+#| warning: false
+survey |>
+  summarise(满意度均值 = mean(satisfaction, na.rm = TRUE)) |>
+  kable(caption = "满意度均值")
+```
+
+## 6.7 参数化：一份源出多份结果
+
+渲染时传 `-P group:18-25`，就换一个分组。默认 `26-35` 写在元数据区。
+
+```{r}
+#| label: tbl-param
+#| tbl-cap: "分组参数示例"
+survey |>
+  filter(age_group == params$group) |>
+  summarise(
+    分组 = params$group,
+    人数 = n(),
+    满意度均值 = mean(satisfaction, na.rm = TRUE)
+  ) |>
+  kable(digits = 2)
+```
+
+## 通关检查
+
+上面每一张表、每一张图都由代码现场生成。把 `survey.csv` 中任意一个满意度改成 1 或 5，重渲——描述统计、三线表、柱状图应一起变化。若只有手改的那处没变、其他照旧，说明代码真的在跑；若全部没变，检查代码块是不是又写成了 `{{r}}`。

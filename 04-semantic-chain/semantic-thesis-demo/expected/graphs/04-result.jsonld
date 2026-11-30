@@ -1,0 +1,37 @@
+{
+  "@context": {
+    "schema": "https://schema.org/",
+    "cito": "http://purl.org/spar/cito/"
+  },
+  "@graph": [
+    {
+      "@type": [
+        "QuantitativeValue"
+      ],
+      "@id": "https://example.org/smart-reading/path-coefficient",
+      "name": "路径系数",
+      "description": "结构模型中表示潜变量间影响强度的参数",
+      "additionalType": "模型指标",
+      "x-matonto-role": "metric"
+    },
+    {
+      "@type": [
+        "QuantitativeValue"
+      ],
+      "@id": "https://example.org/smart-reading/fit-index",
+      "name": "拟合指标",
+      "description": "衡量模型与数据吻合程度的统计量",
+      "additionalType": "模型指标",
+      "x-matonto-role": "metric"
+    },
+    {
+      "@type": [
+        "cito:Citation"
+      ],
+      "cito:hasCitationType": "cito:supports",
+      "cito:hasCitedEntity": {
+        "@id": "https://doi.org/10.0000/example.chen2021"
+      }
+    }
+  ]
+}

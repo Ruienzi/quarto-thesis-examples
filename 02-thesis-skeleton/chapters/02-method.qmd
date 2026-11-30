@@ -1,0 +1,15 @@
+# 第二章　方法示例
+
+本章演示盲审匿名 profile。正常渲染时作者是「示例作者」，加 `--profile anonymous` 后变成「匿名」。
+
+正文引用上一章的图与表：图 `@fig-demo` 与表 `@tbl-demo` 的写法在本章继续有效——渲染时它们变成自动编号，不会留下原样的 `@`。
+
+## 模板从哪来
+
+`reference-doc` 与国标 CSL **不在本仓库**——见根 README 的模板仓链接。把那两个文件下载到本目录 `templates/` 后，在 `_quarto.yml` 的 `docx` 段加一行：
+
+```yaml
+reference-doc: templates/reference-generic.docx
+```
+
+CSL 三格式各写一行，漏一个就三格式著录不一致。具体步骤见教材第 7、8 章与模板仓 README。

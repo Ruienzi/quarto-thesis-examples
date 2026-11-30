@@ -1,0 +1,25 @@
+# 渲染产物
+_site/
+_book/
+_output/
+_freeze/
+*_files/
+*.html
+*.docx
+*.pdf
+*.knit.md
+
+# Quarto 缓存
+.quarto/
+
+# Python
+__pycache__/
+*.pyc
+
+# R 缓存
+.Rproj.user/
+*.Rhistory
+
+# 系统
+.DS_Store
+Thumbs.db

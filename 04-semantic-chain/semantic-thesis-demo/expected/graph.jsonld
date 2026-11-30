@@ -1,0 +1,116 @@
+{
+  "@context": {
+    "schema": "https://schema.org/",
+    "cito": "http://purl.org/spar/cito/"
+  },
+  "@graph": [
+    {
+      "@type": [
+        "DefinedTerm"
+      ],
+      "@id": "https://example.org/smart-reading/smart-reading-service",
+      "name": "智慧阅读服务",
+      "description": "高校图书馆依托智能技术提供的个性化、情境化阅读服务",
+      "additionalType": "核心概念",
+      "x-matonto-role": "theory"
+    },
+    {
+      "@type": [
+        "DefinedTerm"
+      ],
+      "@id": "https://example.org/smart-reading/user-satisfaction",
+      "name": "用户满意度",
+      "description": "用户对服务的期望与实际感知之间差距的整体评价",
+      "additionalType": "核心构念",
+      "x-matonto-role": "theory"
+    },
+    {
+      "@type": [
+        "DefinedTerm"
+      ],
+      "@id": "https://example.org/smart-reading/ranganathan-laws",
+      "name": "阮冈纳赞五定律",
+      "description": "图书馆学奠基理论：书是为了用的；每个读者有其书；每本书有其读者；节省读者时间；图书馆是生长着的有机体",
+      "additionalType": "图书馆学理论",
+      "x-matonto-role": "theory"
+    },
+    {
+      "@type": [
+        "Person"
+      ],
+      "@id": "https://example.org/smart-reading/ranganathan",
+      "name": "阮冈纳赞",
+      "description": "S. R. Ranganathan (1892-1972)，印度图书馆学家，图书馆学五定律提出者",
+      "additionalType": "图书馆学家",
+      "x-matonto-role": "person"
+    },
+    {
+      "@type": [
+        "DefinedTerm"
+      ],
+      "@id": "https://example.org/smart-reading/dikw",
+      "name": "DIKW 模型",
+      "description": "数据→信息→知识→智慧的价值跃迁框架",
+      "additionalType": "理论框架",
+      "x-matonto-role": "theory"
+    },
+    {
+      "@type": [
+        "DefinedTerm"
+      ],
+      "@id": "https://example.org/smart-reading/sem",
+      "name": "结构方程模型",
+      "description": "同时估计潜变量间因果关系的多变量统计方法",
+      "additionalType": "研究方法",
+      "x-matonto-role": "theory"
+    },
+    {
+      "@type": [
+        "SoftwareApplication"
+      ],
+      "@id": "https://example.org/smart-reading/r-lang",
+      "name": "R 语言",
+      "description": "统计计算与图形软件环境",
+      "additionalType": "统计软件",
+      "x-matonto-role": "tool"
+    },
+    {
+      "@type": [
+        "SoftwareApplication"
+      ],
+      "@id": "https://example.org/smart-reading/lavaan",
+      "name": "lavaan",
+      "description": "R 语言结构方程模型包",
+      "additionalType": "R 工具包",
+      "x-matonto-role": "tool"
+    },
+    {
+      "@type": [
+        "QuantitativeValue"
+      ],
+      "@id": "https://example.org/smart-reading/cronbach-alpha",
+      "name": "克朗巴赫 α 系数",
+      "description": "量表内部一致性信度指标",
+      "additionalType": "信度指标",
+      "x-matonto-role": "metric"
+    },
+    {
+      "@type": [
+        "cito:Citation"
+      ],
+      "cito:hasCitationType": "cito:supports",
+      "cito:hasCitedEntity": {
+        "@id": "https://doi.org/10.0000/example.wang2023"
+      }
+    },
+    {
+      "@type": [
+        "cito:Citation"
+      ],
+      "cito:hasCitationType": "cito:usesMethodFrom",
+      "cito:hasCitedEntity": {
+        "@id": "https://doi.org/10.0000/example.wang2023"
+      }
+    }
+  ]
+}

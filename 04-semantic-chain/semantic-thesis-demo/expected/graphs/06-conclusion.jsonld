@@ -1,0 +1,27 @@
+{
+  "@context": {
+    "schema": "https://schema.org/",
+    "cito": "http://purl.org/spar/cito/"
+  },
+  "@graph": [
+    {
+      "@type": [
+        "DefinedTerm"
+      ],
+      "@id": "https://example.org/smart-reading/research-limitation",
+      "name": "研究局限",
+      "description": "研究结论成立范围的边界条件说明",
+      "additionalType": "研究评价",
+      "x-matonto-role": "theory"
+    },
+    {
+      "@type": [
+        "cito:Citation"
+      ],
+      "cito:hasCitationType": "cito:cites",
+      "cito:hasCitedEntity": {
+        "@id": "https://doi.org/10.0000/example.chen2021"
+      }
+    }
+  ]
+}

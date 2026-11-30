@@ -1,0 +1,85 @@
+{
+  "@context": {
+    "schema": "https://schema.org/",
+    "cito": "http://purl.org/spar/cito/"
+  },
+  "@graph": [
+    {
+      "@type": [
+        "DefinedTerm"
+      ],
+      "@id": "https://example.org/smart-reading/user-profile",
+      "name": "用户画像",
+      "description": "依据读者行为数据构建的可计算兴趣特征",
+      "additionalType": "服务基础能力",
+      "x-matonto-role": "theory"
+    },
+    {
+      "@type": [
+        "DefinedTerm"
+      ],
+      "@id": "https://example.org/smart-reading/context-awareness",
+      "name": "情境感知",
+      "description": "捕捉读者所处时空与任务状态并据此调整服务的能力",
+      "additionalType": "服务基础能力",
+      "x-matonto-role": "theory"
+    },
+    {
+      "@type": [
+        "SoftwareApplication"
+      ],
+      "@id": "https://example.org/smart-reading/recommendation-algorithm",
+      "name": "推荐算法",
+      "description": "把阅读资源与读者特征主动匹配的计算方法",
+      "additionalType": "技术载体",
+      "x-matonto-role": "tool"
+    },
+    {
+      "@type": [
+        "DefinedTerm"
+      ],
+      "@id": "https://example.org/smart-reading/information-cocoon",
+      "name": "信息茧房",
+      "description": "过度个性化推荐导致信息接触面收窄的现象",
+      "additionalType": "服务边界",
+      "x-matonto-role": "theory"
+    },
+    {
+      "@type": [
+        "DefinedTerm"
+      ],
+      "@id": "https://example.org/smart-reading/scale-design",
+      "name": "量表设计",
+      "description": "把潜变量转化为可比较观测项的测量工具设计过程",
+      "additionalType": "研究方法",
+      "x-matonto-role": "theory"
+    },
+    {
+      "@type": [
+        "cito:Citation"
+      ],
+      "cito:hasCitationType": "cito:supports",
+      "cito:hasCitedEntity": {
+        "@id": "https://doi.org/10.0000/example.zhang2022"
+      }
+    },
+    {
+      "@type": [
+        "cito:Citation"
+      ],
+      "cito:hasCitationType": "cito:disagreesWith",
+      "cito:hasCitedEntity": {
+        "@id": "https://doi.org/10.0000/example.liu2024"
+      }
+    },
+    {
+      "@type": [
+        "cito:Citation"
+      ],
+      "cito:hasCitationType": "cito:usesMethodFrom",
+      "cito:hasCitedEntity": {
+        "@id": "https://doi.org/10.0000/example.chen2021"
+      }
+    }
+  ]
+}

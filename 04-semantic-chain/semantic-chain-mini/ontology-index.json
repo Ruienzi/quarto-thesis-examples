@@ -1,0 +1,20 @@
+{
+  "baseURI": "https://example.org/thesis/",
+  "entities": {
+    "智慧阅读服务": {
+      "id": "smart-reading",
+      "label": "智慧阅读服务",
+      "formula": "高校图书馆依托智能技术提供的个性化阅读服务",
+      "category": "研究主题",
+      "role": "theory"
+    },
+    "Wang2023": {
+      "id": "wang2023",
+      "label": "高校图书馆智慧阅读服务用户满意度的影响因素研究",
+      "formula": "王力、张伟，图书情报工作，2023",
+      "category": "方法来源文献",
+      "role": "article",
+      "uri": "https://doi.org/10.0000/example.wang2023"
+    }
+  }
+}

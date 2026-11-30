@@ -1,0 +1,186 @@
+{
+  "ontology": "schema.org / SKOS / CiTO（图书情报 · 智慧阅读服务学位论文索引）",
+  "baseURI": "https://example.org/smart-reading/",
+  "entities": {
+    "智慧阅读服务": {
+      "id": "smart-reading-service",
+      "label": "智慧阅读服务",
+      "formula": "高校图书馆依托智能技术提供的个性化、情境化阅读服务",
+      "category": "核心概念",
+      "role": "theory"
+    },
+    "用户满意度": {
+      "id": "user-satisfaction",
+      "label": "用户满意度",
+      "formula": "用户对服务的期望与实际感知之间差距的整体评价",
+      "category": "核心构念",
+      "role": "theory"
+    },
+    "结构方程模型": {
+      "id": "sem",
+      "label": "结构方程模型",
+      "formula": "同时估计潜变量间因果关系的多变量统计方法",
+      "category": "研究方法",
+      "role": "theory"
+    },
+    "DIKW": {
+      "id": "dikw",
+      "label": "DIKW 模型",
+      "formula": "数据→信息→知识→智慧的价值跃迁框架",
+      "category": "理论框架",
+      "role": "theory"
+    },
+    "阮冈纳赞五定律": {
+      "id": "ranganathan-laws",
+      "label": "阮冈纳赞五定律",
+      "formula": "图书馆学奠基理论：书是为了用的；每个读者有其书；每本书有其读者；节省读者时间；图书馆是生长着的有机体",
+      "category": "图书馆学理论",
+      "role": "theory"
+    },
+    "阮冈纳赞": {
+      "id": "ranganathan",
+      "label": "阮冈纳赞",
+      "formula": "S. R. Ranganathan (1892-1972)，印度图书馆学家，图书馆学五定律提出者",
+      "category": "图书馆学家",
+      "role": "person",
+      "sameAs": ["https://viaf.org/viaf/49275212"]
+    },
+    "R": {
+      "id": "r-lang",
+      "label": "R 语言",
+      "formula": "统计计算与图形软件环境",
+      "category": "统计软件",
+      "role": "tool"
+    },
+    "lavaan": {
+      "id": "lavaan",
+      "label": "lavaan",
+      "formula": "R 语言结构方程模型包",
+      "category": "R 工具包",
+      "role": "tool"
+    },
+    "克朗巴赫α系数": {
+      "id": "cronbach-alpha",
+      "label": "克朗巴赫 α 系数",
+      "formula": "量表内部一致性信度指标",
+      "category": "信度指标",
+      "role": "metric"
+    },
+    "Wang2023": {
+      "id": "wang2023",
+      "label": "高校图书馆智慧阅读服务用户满意度的影响因素研究",
+      "formula": "王力、张伟，图书情报工作，2023",
+      "category": "方法来源文献",
+      "role": "article",
+      "uri": "https://doi.org/10.0000/example.wang2023"
+    },
+    "用户画像": {
+      "id": "user-profile",
+      "label": "用户画像",
+      "formula": "依据读者行为数据构建的可计算兴趣特征",
+      "category": "服务基础能力",
+      "role": "theory"
+    },
+    "情境感知": {
+      "id": "context-awareness",
+      "label": "情境感知",
+      "formula": "捕捉读者所处时空与任务状态并据此调整服务的能力",
+      "category": "服务基础能力",
+      "role": "theory"
+    },
+    "推荐算法": {
+      "id": "recommendation-algorithm",
+      "label": "推荐算法",
+      "formula": "把阅读资源与读者特征主动匹配的计算方法",
+      "category": "技术载体",
+      "role": "tool"
+    },
+    "信息茧房": {
+      "id": "information-cocoon",
+      "label": "信息茧房",
+      "formula": "过度个性化推荐导致信息接触面收窄的现象",
+      "category": "服务边界",
+      "role": "theory"
+    },
+    "量表设计": {
+      "id": "scale-design",
+      "label": "量表设计",
+      "formula": "把潜变量转化为可比较观测项的测量工具设计过程",
+      "category": "研究方法",
+      "role": "theory"
+    },
+    "验证性因子分析": {
+      "id": "cfa",
+      "label": "验证性因子分析",
+      "formula": "检验观测项与预设潜变量关系的统计方法",
+      "category": "研究方法",
+      "role": "theory"
+    },
+    "效度检验": {
+      "id": "validity-check",
+      "label": "效度检验",
+      "formula": "检验测量结果是否反映所测构念的判断过程",
+      "category": "测量指标",
+      "role": "metric"
+    },
+    "源头语义化": {
+      "id": "born-semantic",
+      "label": "源头语义化",
+      "formula": "在写作当下同步生成正文与机器可读语义层的做法",
+      "category": "方法论层概念",
+      "role": "theory"
+    },
+    "路径系数": {
+      "id": "path-coefficient",
+      "label": "路径系数",
+      "formula": "结构模型中表示潜变量间影响强度的参数",
+      "category": "模型指标",
+      "role": "metric"
+    },
+    "拟合指标": {
+      "id": "fit-index",
+      "label": "拟合指标",
+      "formula": "衡量模型与数据吻合程度的统计量",
+      "category": "模型指标",
+      "role": "metric"
+    },
+    "服务设计启示": {
+      "id": "service-design-implication",
+      "label": "服务设计启示",
+      "formula": "由研究发现导出的可操作服务改进建议",
+      "category": "应用结论",
+      "role": "theory"
+    },
+    "研究局限": {
+      "id": "research-limitation",
+      "label": "研究局限",
+      "formula": "研究结论成立范围的边界条件说明",
+      "category": "研究评价",
+      "role": "theory"
+    },
+    "Zhang2022": {
+      "id": "zhang2022",
+      "label": "高校图书馆个性化服务的用户画像构建",
+      "formula": "张敏、李娜，图书馆论坛，2022",
+      "category": "文献来源",
+      "role": "article",
+      "uri": "https://doi.org/10.0000/example.zhang2022"
+    },
+    "Liu2024": {
+      "id": "liu2024",
+      "label": "情境感知推荐在智慧图书馆中的应用边界",
+      "formula": "刘洋、周倩，情报杂志，2024",
+      "category": "文献来源",
+      "role": "article",
+      "uri": "https://doi.org/10.0000/example.liu2024"
+    },
+    "Chen2021": {
+      "id": "chen2021",
+      "label": "结构方程模型在用户满意度研究中的应用",
+      "formula": "陈华、吴静，图书情报知识，2021",
+      "category": "文献来源",
+      "role": "article",
+      "uri": "https://doi.org/10.0000/example.chen2021"
+    }
+  }
+}

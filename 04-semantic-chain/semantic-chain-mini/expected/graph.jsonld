@@ -1,0 +1,27 @@
+{
+  "@context": {
+    "schema": "https://schema.org/",
+    "cito": "http://purl.org/spar/cito/"
+  },
+  "@graph": [
+    {
+      "@type": [
+        "DefinedTerm"
+      ],
+      "@id": "https://example.org/thesis/smart-reading",
+      "name": "智慧阅读服务",
+      "description": "高校图书馆依托智能技术提供的个性化阅读服务",
+      "additionalType": "研究主题",
+      "x-matonto-role": "theory"
+    },
+    {
+      "@type": [
+        "cito:Citation"
+      ],
+      "cito:hasCitationType": "cito:supports",
+      "cito:hasCitedEntity": {
+        "@id": "https://doi.org/10.0000/example.wang2023"
+      }
+    }
+  ]
+}

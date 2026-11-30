@@ -1,0 +1,25 @@
+project:
+  type: book
+
+book:
+  title: "示例学位论文骨架"
+  author: "示例作者"
+  date: "2026-11-30"
+  chapters:
+    - index.qmd
+    - chapters/01-intro.qmd
+    - chapters/02-method.qmd
+    - chapters/references.qmd
+
+bibliography: references.bib
+
+format:
+  html:
+    theme: cosmo
+    toc: true
+  pdf:
+    toc: true
+    number-sections: true
+  docx:
+    toc: true
+    number-sections: true

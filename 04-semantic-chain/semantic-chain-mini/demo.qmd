@@ -1,0 +1,18 @@
+---
+title: "一条引文的旅程"
+subtitle: "第 9–11 章贯通示例：埋点 → 消费 → 封装"
+mat-index: ontology-index.json
+format:
+  html:
+    toc: false
+---
+
+## 研究设计
+
+本研究以 {{< mat "智慧阅读服务" >}} 为研究对象，考察高校图书馆个性化服务对用户满意度的影响。
+既有研究指出，该服务的可用性正向影响用户满意度（{{< cite "Wang2023" type="supports" >}}）。
+
+## 一句话读懂这份文件
+
+上面只有两行短码：`mat` 标一个实体，`cite` 标一条引用动机。读者看到的文字没有任何变化；
+而渲染生成的 HTML 里，会多出一段机器可读的 JSON-LD。请对照 `expected/graph.jsonld` 逐项核对。

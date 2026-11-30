@@ -1,0 +1,56 @@
+{
+  "@context": {
+    "schema": "https://schema.org/",
+    "cito": "http://purl.org/spar/cito/"
+  },
+  "@graph": [
+    {
+      "@type": [
+        "DefinedTerm"
+      ],
+      "@id": "https://example.org/smart-reading/cfa",
+      "name": "验证性因子分析",
+      "description": "检验观测项与预设潜变量关系的统计方法",
+      "additionalType": "研究方法",
+      "x-matonto-role": "theory"
+    },
+    {
+      "@type": [
+        "QuantitativeValue"
+      ],
+      "@id": "https://example.org/smart-reading/validity-check",
+      "name": "效度检验",
+      "description": "检验测量结果是否反映所测构念的判断过程",
+      "additionalType": "测量指标",
+      "x-matonto-role": "metric"
+    },
+    {
+      "@type": [
+        "DefinedTerm"
+      ],
+      "@id": "https://example.org/smart-reading/born-semantic",
+      "name": "源头语义化",
+      "description": "在写作当下同步生成正文与机器可读语义层的做法",
+      "additionalType": "方法论层概念",
+      "x-matonto-role": "theory"
+    },
+    {
+      "@type": [
+        "cito:Citation"
+      ],
+      "cito:hasCitationType": "cito:supports",
+      "cito:hasCitedEntity": {
+        "@id": "https://doi.org/10.0000/example.chen2021"
+      }
+    },
+    {
+      "@type": [
+        "cito:Citation"
+      ],
+      "cito:hasCitationType": "cito:extends",
+      "cito:hasCitedEntity": {
+        "@id": "https://doi.org/10.0000/example.zhang2022"
+      }
+    }
+  ]
+}
