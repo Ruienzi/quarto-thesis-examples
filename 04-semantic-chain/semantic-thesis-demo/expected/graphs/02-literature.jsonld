@@ -76,7 +76,7 @@
       "@type": [
         "cito:Citation"
       ],
-      "cito:hasCitationType": "cito:usesMethodFrom",
+      "cito:hasCitationType": "cito:usesMethodIn",
       "cito:hasCitedEntity": {
         "@id": "https://doi.org/10.0000/example.chen2021"
       }

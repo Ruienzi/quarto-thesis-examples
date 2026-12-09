@@ -11,7 +11,7 @@ params:
 
 ## 6.2 一个最小的 R 代码块
 
-教材里写成 `{{r}}` 的**展示块**，在这里换成真正的 `{r}`——渲染时会执行。数据是 200 行虚构问卷，固定种子生成。
+教材里写成 `{{r}}` 的**展示块**，在这里换成真正的 `{r}`——渲染时会执行。数据是 200 行虚构问卷（「智慧阅读服务」四构念：使用频率／服务体验／信息质量／用户满意度），固定种子生成。
 
 ```{r}
 #| label: setup-locale
@@ -28,6 +28,22 @@ library(knitr)      # kable() 所在包，教材散见处未显式加载，这�
 survey <- read_csv("survey.csv")
 head(survey)
 ```
+
+## 6.3 公式：行内与行间
+
+满意度均值可用行内公式 $\bar{x}$ 表示；Cronbach's α 用行间公式：
+
+$$
+\alpha = \frac{k}{k-1}\left(1 - \frac{\sum_{i=1}^{k} s_i^2}{s_t^2}\right)
+$$
+
+回归方程：
+
+$$
+y = \beta_0 + \beta_1 x_1 + \beta_2 x_2 + \cdots + \beta_p x_p + \varepsilon
+$$
+
+公式与文字同源，HTML、DOCX、PDF 三格式都能渲染，改一处文本即同步更新。
 
 ## 6.4 从数据生成简单表（kable）
 
@@ -72,8 +88,10 @@ raw |>
   group_by(性别) |>
   summarise(
     人数 = n(),
-    满意度均值 = mean(满意度, na.rm = TRUE),
-    使用频率均值 = mean(使用频率, na.rm = TRUE)
+    使用频率均值 = mean(使用频率, na.rm = TRUE),
+    服务体验均值 = mean(服务体验, na.rm = TRUE),
+    信息质量均值 = mean(信息质量, na.rm = TRUE),
+    用户满意度均值 = mean(用户满意度, na.rm = TRUE)
   ) |>
   flextable::flextable() |>
   flextable::theme_booktabs() |>
@@ -114,7 +132,7 @@ survey |>
 #| label: tbl-param
 #| tbl-cap: "分组参数示例"
 survey |>
-  filter(age_group == params$group) |>
+  filter(年龄段 == params$group) |>
   summarise(
     分组 = params$group,
     人数 = n(),
@@ -122,6 +140,19 @@ survey |>
   ) |>
   kable(digits = 2)
 ```
+
+## 6.8 cache 与 freeze（说明）
+
+耗时长的代码块可加 `#| cache: true` 缓存结果；项目整体渲染时是否复用结果，在 `_quarto.yml` 里设 `execute: freeze: auto`。
+
+```{r}
+#| cache: true
+# 本工程数据仅 200 行，无需缓存；此处只演示写法。
+# 真正耗时（读大文件、跑模型）的块才值得开 cache。
+head(survey)
+```
+
+本工程数据小，`cache` 与 `freeze` 的收益有限；完整原理与三种取值（`true`／`auto`／`false`）见教材 6.8。
 
 ## 通关检查
 

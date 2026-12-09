@@ -9,8 +9,9 @@ _freeze/
 *.pdf
 *.knit.md
 
-# Quarto 缓存
+# Quarto / knitr 缓存
 .quarto/
+*_cache/
 
 # Python
 __pycache__/
