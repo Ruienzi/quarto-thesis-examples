@@ -79,11 +79,26 @@ git commit -m "[AI:资料型] 梳理文献综述脉络"
 | 辅助 | 🟢 | ③ `purpose` 命中该环节的「可用」清单（《指南》第 5 条） |
 | 待确认 | 🟡 | ④ 规则表未覆盖 |
 
+## 依赖
+
+- Quarto ≥ 1.11、R（教材以 4.6.1 验证）、`git`（读提交历史）；
+- R 包两个：`yaml`（读 frontmatter 与规则表）、`knitr`（报告表格）。先在 R 里装：`install.packages(c("yaml", "knitr"))`。缺 `yaml` 时渲染会直接报缺包。
+
 ## 用法
+
+先用自带样例试跑（在本目录执行，样例论文在 `demo/thesis.qmd`）：
+
+```bash
+quarto render ai-audit-report.qmd -P repo_path:. -P thesis_qmd:demo/thesis.qmd
+```
+
+`repo_path:.` 指向本目录所在的 git 仓库（clone 下来的示例库即可；用 ZIP 解压、没有 `.git` 时提交时间线为空，声明表与三态判定仍可看）。试跑通了，再换成你自己的论文仓库：
 
 ```bash
 quarto render ai-audit-report.qmd -P repo_path:/path/to/thesis -P thesis_qmd:index.qmd
 ```
+
+> 注意：模板默认参数 `thesis_qmd: index.qmd` 在本目录并不存在，直接无参 `quarto render ai-audit-report.qmd` 会失败——必须按上面带参数跑。
 
 - `repo_path`：学位论文仓库路径（含 `.git`）；
 - `thesis_qmd`：论文主文件（相对 `repo_path`，用于读 frontmatter 的 `ai-usage`）。

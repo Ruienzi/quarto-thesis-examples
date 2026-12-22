@@ -38,7 +38,7 @@
       "@type": [
         "cito:Citation"
       ],
-      "cito:hasCitationType": "cito:supports",
+      "cito:hasCitationCharacterization": "cito:supports",
       "cito:hasCitedEntity": {
         "@id": "https://doi.org/10.0000/example.chen2021"
       }
@@ -47,7 +47,7 @@
       "@type": [
         "cito:Citation"
       ],
-      "cito:hasCitationType": "cito:extends",
+      "cito:hasCitationCharacterization": "cito:extends",
       "cito:hasCitedEntity": {
         "@id": "https://doi.org/10.0000/example.zhang2022"
       }

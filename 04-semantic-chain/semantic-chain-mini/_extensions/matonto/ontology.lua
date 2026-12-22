@@ -89,7 +89,7 @@ function Pandoc(doc)
     end
     if target then
       graph[#graph + 1] = string.format(
-        '    {"@type":["cito:Citation"],"cito:hasCitationType":"cito:%s","cito:hasCitedEntity":{"@id":"%s"}}',
+        '    {"@type":["cito:Citation"],"cito:hasCitationCharacterization":"cito:%s","cito:hasCitedEntity":{"@id":"%s"}}',
         esc(c.ctype), esc(target))
     else
       unmatched[#unmatched + 1] = c.name

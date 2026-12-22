@@ -8,17 +8,17 @@
 `survey.csv`（200 行）与 `data/survey.xlsx`（工作表名「清洗后」）是**人工构造的虚构问卷**，零真实数据：
 
 - 固定随机种子 `20261130`，重复运行字节级一致；
-- 列名同时提供教材用到的英文列（`freq`／`satisfaction`／`age_group`）与中文列（性别／满意度／使用频率）；
-- 生成脚本在 `../scripts/make-survey.py`，运行 `python ../scripts/make-survey.py` 可重造。
+- `survey.csv` 共 25 列：英文构念列（题项 `freq1`… 与均值列 `freq`／`service`／`infoq`／`satisfaction`）＋中文背景列（性别／年龄段／年级／专业）；没有 `age_group`／`gender` 这类英文背景列，背景列就是中文列名。`data/survey.xlsx`「清洗后」表则全为中文列名（使用频率／服务体验／信息质量／用户满意度等）；
+- 生成脚本在 `../scripts/make-survey.py`，运行 `python3 ../scripts/make-survey.py` 可重造（Windows 上 `python3` 不可用时换 `python`）。
 
 ## 跑
 
 ```bash
-quarto render                       # 默认参数 group=26-35
-quarto render -P group:18-25        # 换分组参数
+quarto render index.qmd                       # 默认参数 group=26-35（本目录无 _quarto.yml，命令必须带文件名）
+quarto render index.qmd -P group:18-25        # 换分组参数
 ```
 
-> 本机 R 不在 PATH 时，用绝对路径调用：把 `quarto render` 换成设置好 PATH 后执行，或先在终端 `export PATH="/c/Program Files/R/R-4.6.1/bin:$PATH"`（Windows Git Bash）再渲染。
+> 本机 R 不在 PATH 时，用绝对路径调用：把 `quarto render index.qmd` 换成设置好 PATH 后执行，或先在终端 `export PATH="/c/Program Files/R/R-4.6.1/bin:$PATH"`（Windows Git Bash）再渲染。
 
 ## 通过标准
 
