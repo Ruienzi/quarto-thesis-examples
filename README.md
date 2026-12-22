@@ -96,14 +96,26 @@
 
 ## 七、怎么跑
 
+先把仓库弄到本地（二选一）：
+
 ```bash
-# 核心关核验：关 1、2、4-mini（需 quarto）＋关 3（另需 R）；不含 05、06 与跨关示例
+git clone https://github.com/Ruienzi/quarto-thesis-examples.git
+cd quarto-thesis-examples
+```
+
+不用 Git 时：在 GitHub 仓库页点 **Code → Download ZIP**，解压后进入解压出的 `quarto-thesis-examples` 文件夹（路径 A 读者用这种方式即可）。
+
+```bash
+# 一键核验：关 1、2、4-mini、5（HTML）、6（需 quarto）＋关 3（另需 R）；
+# 关 2 的 PDF 需 TinyTeX、关 5 的 DOCX 需 Chrome，缺失时自动 SKIP 不报 FAIL；
+# 不含 semantic-thesis-demo 与 ai-audit-report（各有自己的 README）
 bash scripts/verify-all.sh
 
-# 或逐关手动跑
-cd 01-hello-thesis && quarto render index.qmd  # 单文件，无 _quarto.yml，命令须带文件名
+# 或逐关手动跑（01、03 无 _quarto.yml，命令必须带文件名，
+# 无参 quarto render 会静默无产物、不报错）
+cd 01-hello-thesis && quarto render index.qmd
 cd ../02-thesis-skeleton && quarto render
-cd ../03-data-charts && quarto render
+cd ../03-data-charts && quarto render index.qmd
 ```
 
 每一关的 `README.md` 都写了「通过标准」——产物长什么样、去哪核对。前一关没过，不要进下一关。
@@ -116,11 +128,11 @@ cd ../03-data-charts && quarto render
 
 | 路径 | 必装 | 可选 |
 |---|---|---|
-| **A**（论文主体） | Quarto、VS Code／RStudio 的视图按钮 | 无——**不需要 R、不需要 Python** |
-| **B**（可复现图表） | A＋R 4.6.x、`tidyverse`／`knitr`／`readxl`／`flextable` | TinyTeX（出 PDF） |
-| **C**（源头语义化） | B＋`matonto` 扩展（本仓 `04-semantic-chain/` 内已带） | `matontoR` R 包（[外部仓](https://github.com/Ruienzi/matontoR)，本仓不复制；不用 R 可手工／Python 替代，见教材 13.3） |
+| **A**（论文主体） | Quarto ≥ 1.11（教材基线 1.11.9，本库以 1.11.10 实测）、VS Code／RStudio 的视图按钮 | TinyTeX（关 2 出 PDF）；Chrome 或 `chrome-headless-shell`（关 5 的 Mermaid 转 DOCX，见 `05-proposal/README.md`）——**不需要 R、不需要 Python** |
+| **B**（可复现图表） | A＋R（教材以 4.6.1 验证；更旧版本未实测）、`tidyverse`／`knitr`／`readxl`／`flextable` | TinyTeX（出 PDF） |
+| **C**（源头语义化） | B＋`matonto` 扩展（本仓 `04-semantic-chain/` 内已带；关 4 两个项目渲染本身只需 Quarto） | `matontoR` R 包（[外部仓](https://github.com/Ruienzi/matontoR)，本仓不复制；不用 R 可手工／Python 替代，见教材 13.3） |
 
-> `matontoR` 工具包与通用模板仓均为**外链**，本仓库不含其代码。`matontoR` 安装：`remotes::install_github("Ruienzi/matontoR", subdir = "matontoR")`——`subdir` 不能省，R 包在仓库子目录里。通用模板见 [quarto-thesis-template](https://github.com/Ruienzi/quarto-thesis-template)。
+> `matontoR` 工具包与通用模板仓均为**外链**，本仓库不含其代码。`matontoR` 安装（先装 `remotes`：`install.packages("remotes")`）：`remotes::install_github("Ruienzi/matontoR", subdir = "matontoR")`——`subdir` 不能省，R 包在仓库子目录里。`ai-audit-report/` 另需 R 包 `yaml` 与 `knitr`，见其 README。通用模板见 [quarto-thesis-template](https://github.com/Ruienzi/quarto-thesis-template)。
 
 ---
 

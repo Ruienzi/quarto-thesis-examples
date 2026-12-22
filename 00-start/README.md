@@ -10,7 +10,7 @@
 | | 路径 A｜论文主体 | 路径 B｜可复现图表 | 路径 C｜源头语义化 |
 |---|---|---|---|
 | **你关心什么** | 把论文写出来、排好版、交上去 | 图表从数据来，改数据图跟着变 | 语义层进源文件，机器可读 |
-| **必装** | Quarto、VS Code 或 RStudio（只用视图按钮） | A＋R 4.6.x | B＋`matonto` 扩展（本仓自带） |
+| **必装** | Quarto ≥ 1.11（教材基线 1.11.9）、VS Code 或 RStudio（只用视图按钮） | A＋R（教材以 4.6.1 验证） | B＋`matonto` 扩展（本仓自带） |
 | **选装** | 无 | TinyTeX（出 PDF） | `matontoR` R 包（外链安装，本仓不复制；命令见顶层 README） |
 | **不用装** | **R、Python、Git（命令行）、LaTeX** | Python | — |
 | **跑到哪关** | 关 1 → 关 2，可止步 | 关 3 | 关 4＋跨关 |
@@ -33,14 +33,14 @@
 
 ## 三、路径 B：加 R，做活图表
 
-1. 装 R 4.6.x（与教材一致），再装 RStudio；
+1. 装 R（教材以 4.6.1 验证；更旧版本未实测），再装 RStudio；
 2. 装四个包（在 R 控制台一次粘贴）：
 
    ```r
    install.packages(c("tidyverse", "knitr", "readxl", "flextable"))
    ```
 
-3. 进 `../03-data-charts/`，跑 `quarto render`，看描述统计、三线表、Excel 表、柱状图；
+3. 进 `../03-data-charts/`，跑 `quarto render index.qmd`（该目录无 `_quarto.yml`，命令必须带文件名，无参渲染会静默无产物），看描述统计、三线表、Excel 表、柱状图；
 4. 改 `survey.csv` 里一个分数，重渲——图与表都跟着变，才算真懂「数据图表同源」。
 
 > **Windows 提醒**：本机 R 若以 C locale 启动，中文列名会解析失败。配套工程的 `index.qmd` 已内置 `Sys.setlocale("LC_CTYPE", "Chinese")` 一行，照跑即可；自己另起项目时记得照抄这一行。
@@ -52,7 +52,7 @@
 1. 完成 B；
 2. 进 `../04-semantic-chain/semantic-chain-mini/`，跑一条引文的埋点→JSON-LD 全链；
 3. 再跑 `semantic-thesis-demo/`，逐章比对 `expected/graphs/`；
-4. `matontoR` R 包按需外链安装：`remotes::install_github("Ruienzi/matontoR", subdir = "matontoR")`（`subdir` 不能省，R 包在子目录里），**本仓不含包体**；不用 R 时作者侧批量与校验可按教材 13.3 用手工或 Python 完成，渲染侧扩展本仓已带。
+4. `matontoR` R 包按需外链安装（先 `install.packages("remotes")`）：`remotes::install_github("Ruienzi/matontoR", subdir = "matontoR")`（`subdir` 不能省，R 包在子目录里），**本仓不含包体**；不用 R 时作者侧批量与校验可按教材 13.3 用手工或 Python 完成，渲染侧扩展本仓已带。
 
 ---
 

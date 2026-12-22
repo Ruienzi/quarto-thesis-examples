@@ -6,11 +6,14 @@
 
 ## 跑
 
+> ⚠️ **依赖提醒**：本关含 Mermaid 技术路线图。HTML 里图由浏览器脚本绘制，无额外依赖；**DOCX 里的图须由 headless Chrome 转成 PNG**。本机没有 Chrome／Edge 时，先装轻量版：`quarto install chrome-headless-shell`，否则 DOCX 渲染会整跑失败（`Chrome not found`）。只出 HTML 时无此要求。
+
 ```bash
-quarto render proposal.qmd
+quarto render proposal.qmd            # HTML＋DOCX（DOCX 需 Chrome，见上）
+quarto render proposal.qmd --to html  # 只出 HTML，无 Chrome 也能跑
 ```
 
-产出 `proposal.docx` 与 `proposal.html` 两个文件。
+产出 `proposal.html` 与 `proposal.docx` 两个文件（`format` 顺序为 html 在前，无 Chrome 时至少先得到 HTML）。
 
 ## 通过标准
 

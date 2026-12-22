@@ -22,7 +22,7 @@ quarto render --profile anonymous
 
 ## 模板从这里取（不复制、外链）
 
-本仓库**不含** Word 参考模板与国标 CSL。去 [`quarto-thesis-template`](https://github.com/Ruienzi/quarto-thesis-template) 取这两个文件，放到 `templates/`，再按教材第 7、8 章在 `_quarto.yml` 里声明。取用步骤见那边的 README。
+本仓库**不含** Word 参考模板与国标 CSL。去 [`quarto-thesis-template`](https://github.com/Ruienzi/quarto-thesis-template) 取这两个文件，在本目录**新建 `templates/` 目录**后放进去，再按教材第 7、8 章在 `_quarto.yml` 里声明。取用步骤见那边的 README。
 
 > 本关的 `references.bib` 是**虚构占位条目**，只为演示引用机制，不可检索、不可引用。换成你自己的真实文献。
 
@@ -31,8 +31,10 @@ quarto render --profile anonymous
 机器可判定的部分（CSL 三格式声明、裸 `@`、`.bib` 类型码）用模板仓的 `check.py` 扫一遍：
 
 ```bash
-python path/to/quarto-thesis-template/check.py .
+python3 path/to/quarto-thesis-template/check.py .   # Windows 上 python3 不可用时把 python3 换成 python
 ```
+
+> 注意：`--profile anonymous` 渲染会覆盖 `_book/` 里的普通版产物。看完匿名版后重跑一次 `quarto render`（或 `quarto render --to html`），把 `_book/` 恢复成普通版，免得随后打开看到的是匿名版。
 
 ## 下一步
 

@@ -58,7 +58,7 @@
       "@type": [
         "cito:Citation"
       ],
-      "cito:hasCitationType": "cito:supports",
+      "cito:hasCitationCharacterization": "cito:supports",
       "cito:hasCitedEntity": {
         "@id": "https://doi.org/10.0000/example.zhang2022"
       }
@@ -67,7 +67,7 @@
       "@type": [
         "cito:Citation"
       ],
-      "cito:hasCitationType": "cito:disagreesWith",
+      "cito:hasCitationCharacterization": "cito:disagreesWith",
       "cito:hasCitedEntity": {
         "@id": "https://doi.org/10.0000/example.liu2024"
       }
@@ -76,7 +76,7 @@
       "@type": [
         "cito:Citation"
       ],
-      "cito:hasCitationType": "cito:usesMethodIn",
+      "cito:hasCitationCharacterization": "cito:usesMethodIn",
       "cito:hasCitedEntity": {
         "@id": "https://doi.org/10.0000/example.chen2021"
       }

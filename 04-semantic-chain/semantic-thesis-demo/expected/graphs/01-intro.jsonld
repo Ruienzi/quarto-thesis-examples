@@ -98,7 +98,7 @@
       "@type": [
         "cito:Citation"
       ],
-      "cito:hasCitationType": "cito:supports",
+      "cito:hasCitationCharacterization": "cito:supports",
       "cito:hasCitedEntity": {
         "@id": "https://doi.org/10.0000/example.wang2023"
       }
@@ -107,7 +107,7 @@
       "@type": [
         "cito:Citation"
       ],
-      "cito:hasCitationType": "cito:usesMethodIn",
+      "cito:hasCitationCharacterization": "cito:usesMethodIn",
       "cito:hasCitedEntity": {
         "@id": "https://doi.org/10.0000/example.wang2023"
       }

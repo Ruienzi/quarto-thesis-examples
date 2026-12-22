@@ -26,18 +26,18 @@ semantic-chain-mini/
 │       ├── cite.lua              ← 第 9 章：引文标注 shortcode（正文完整源码）
 │       └── ontology.lua          ← 第 10 章：教学最小版 filter（105 行）
 └── expected/
-    └── graph.jsonld              ← 第 10 章：预期输出，供逐字对照
+    └── graph.jsonld              ← 第 10 章：预期输出，供内容对照（格式可不同）
 ```
 
 ## 三、三步跑通
 
 ```bash
-cd examples/semantic-chain-mini
+cd 04-semantic-chain/semantic-chain-mini   # 在示例库根目录下执行
 quarto render demo.qmd
-python -c "import re,json,pathlib; h=pathlib.Path('_output/demo.html').read_text(encoding='utf-8'); print(json.dumps(json.loads(re.findall(r'<script type=\"application/ld\+json\">(.*?)</script>', h, re.S)[-1]), ensure_ascii=False, indent=2))"
+python3 -c "import re,json,pathlib; h=pathlib.Path('_output/demo.html').read_text(encoding='utf-8'); print(json.dumps(json.loads(re.findall(r'<script type=\"application/ld\+json\">(.*?)</script>', h, re.S)[-1]), ensure_ascii=False, indent=2))"
 ```
 
-第 1 步是进入目录，第 2 步是渲染，第 3 步把 HTML 里内嵌的 JSON-LD 打印出来。若第三步输出与 `expected/graph.jsonld` 内容一致，链路就通了。
+第 1 步是进入目录，第 2 步是渲染，第 3 步把 HTML 里内嵌的 JSON-LD 打印出来（Windows 上 `python3` 不可用时换 `python`）。若第三步输出与 `expected/graph.jsonld` 内容一致（语义相等即可，缩进与键序可以不同，不必逐字 diff），链路就通了。引文谓词为 CiTO 的 `cito:hasCitationCharacterization`（教材第 10 章口径）。
 
 > 亲手验证一下「语义写在哪里」：同一份 `demo.qmd` 也能渲染成 Word 和 PDF——`quarto render demo.qmd --to docx`、`quarto render demo.qmd --to pdf`。打开产物会发现，JSON-LD 只在 HTML 里；DOCX 里有标题样式和 `docProps/core.xml` 的题名，PDF 里只有 Info 字典的题名、作者。三者不是「有无语义」，而是语义承载能力不同——语义的家在 `.qmd` 源文件。
 

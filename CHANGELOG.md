@@ -4,6 +4,15 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.0.0/)，版本遵循语义化（本库第一版从 0.x 起）。
 
+## [0.6.0] - 2026-12-22 —— 读者验证后说明书修复
+
+### 变更
+- CiTO 谓词同步教材第 10 章：两语义包 `ontology.lua` 与全部 `expected/*.jsonld` 的 `hasCitationType` 改为 `hasCitationCharacterization`。
+- 无参 `quarto render` 静默无产物处（00-start 路径 B、03 关、顶层 README）命令改带文件名；04 关「需 R 与 matontoR／三格式／逐字对照」三处口径改正（渲染只需 Quarto、示范只出 HTML、JSON-LD 比内容不比格式）。
+- 依赖声明补齐：关 5 Mermaid 转 DOCX 需 Chrome（`quarto install chrome-headless-shell`，format 改 html 在前）；ai-audit 补 `yaml`／`knitr` 依赖与 demo 试跑命令；matontoR 安装前注先装 `remotes`；Quarto 版本下限与 R 验证版本口径写入依赖表。
+- `verify-all.sh`：无 TinyTeX 时 PDF 项 SKIP 不报 FAIL、html/docx 分开验、`python3`／`python` 自动探测，并纳入关 5（HTML 必验、DOCX 无 Chrome 时 SKIP）与关 6。
+- 顶层 README 补 clone／ZIP 获取步骤；03 关列名描述与数据对齐；02 关注明自建 `templates/` 与匿名渲染后恢复普通版；新增 `scripts/README.md`、`skills/README.md`。
+
 ## [0.5.0] - 2026-12-10 —— 统一编号命名（阶段四）
 
 ### 变更
