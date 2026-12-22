@@ -12,6 +12,16 @@ book:
     - chapters/references.qmd
 
 bibliography: references.bib
+# 中文配置：语言与交叉引用前缀（图/表/式）。csl 与 reference-doc 需先从
+# quarto-thesis-template 仓取文件放进 templates/ 再声明，见本关 README。
+lang: zh
+crossref:
+  fig-title: "图"
+  tbl-title: "表"
+  eq-title: "式"
+  fig-prefix: "图"
+  tbl-prefix: "表"
+  eq-prefix: "式"
 
 format:
   html:
