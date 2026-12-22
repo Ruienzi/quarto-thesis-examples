@@ -11,10 +11,10 @@
 |---|---|---|---|
 | **你关心什么** | 把论文写出来、排好版、交上去 | 图表从数据来，改数据图跟着变 | 语义层进源文件，机器可读 |
 | **必装** | Quarto、VS Code 或 RStudio（只用视图按钮） | A＋R 4.6.x | B＋`matonto` 扩展（本仓自带） |
-| **选装** | 无 | TinyTeX（出 PDF） | `matontoR` R 包（外链，本仓不复制） |
+| **选装** | 无 | TinyTeX（出 PDF） | `matontoR` R 包（外链安装，本仓不复制；命令见顶层 README） |
 | **不用装** | **R、Python、Git（命令行）、LaTeX** | Python | — |
 | **跑到哪关** | 关 1 → 关 2，可止步 | 关 3 | 关 4＋跨关 |
-| **教材读到哪** | 第 1–8 章（第 12 章答辩加读） | 第 9–11 章 | 第 12–16 章 |
+| **教材读到哪** | 第 1–8 章（第 12 章答辩加读） | 第 6 章（第 12 章答辩加读） | 第 9–11、14 章 |
 
 ---
 
@@ -52,7 +52,7 @@
 1. 完成 B；
 2. 进 `../04-semantic-chain/semantic-chain-mini/`，跑一条引文的埋点→JSON-LD 全链；
 3. 再跑 `semantic-thesis-demo/`，逐章比对 `expected/graphs/`；
-4. `matontoR` R 包按需外链安装，**本仓不含包体**。
+4. `matontoR` R 包按需外链安装：`remotes::install_github("Ruienzi/matontoR", subdir = "matontoR")`（`subdir` 不能省，R 包在子目录里），**本仓不含包体**；不用 R 时作者侧批量与校验可按教材 13.3 用手工或 Python 完成，渲染侧扩展本仓已带。
 
 ---
 
