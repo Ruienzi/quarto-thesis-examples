@@ -1,7 +1,7 @@
 # 关 4｜语义链与全篇示范（第 9–11、14 章，可选）
 
 **对应教材**：第 9–11 章（埋点→消费→封装）、第 14 章（八步流水线）。
-**路径**：路径 C 必跑；路径 B 可选看。**需 R？** mini 只需 Quarto；全篇示范需 R 与 `matontoR`（外链）。
+**路径**：路径 C 必跑；路径 B 可选看。**需 R？** mini 只需 Quarto；全篇示范需 R 与 `matontoR`（外链安装，见下「边界」第 3 条）。
 
 ## 两个项目
 
@@ -24,7 +24,7 @@ cd ../semantic-thesis-demo && quarto render
 
 1. **均为教学示范，人名、DOI、数据与提交均为演示占位**，不可引用、不可外推。
 2. 本目录**不证明**「文档具备接口性」，只演示「按 DSI 判据把对应关系 L 做进管线」这一实施动作。是否成立须由异源任务另行判定。
-3. `matonto` 扩展已随示例带来（教学最小版）；完整 `matontoR` R 包在[外部仓](https://github.com/Ruienzi/matontoR)，**本仓不复制、不外链安装副本**。
+3. `matonto` 扩展已随示例带来（教学最小版）；完整 `matontoR` R 包在[外部仓](https://github.com/Ruienzi/matontoR)，**本仓不复制**。安装：`remotes::install_github("Ruienzi/matontoR", subdir = "matontoR")`（`subdir` 不能省）。不用 R 时作者侧批量与校验可用手工或 Python 替代（教材 13.3 非 R 路径）。
 4. 示例来自教材配套 `examples/`，已剔除 `_output/`、`.quarto/`、`_book/` 等渲染缓存与真实 git 提交历史。
 
 ## 下一步
