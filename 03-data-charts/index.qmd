@@ -16,8 +16,12 @@ params:
 ```{r}
 #| label: setup-locale
 #| include: false
-# Windows 下 R 若以 C locale 启动，无法解析中文标识符；此处切到中文 locale。
-try(Sys.setlocale("LC_CTYPE", "Chinese"), silent = TRUE)
+# R 若以非 UTF-8 locale 启动，无法解析中文标识符；此处依次尝试各平台的
+# UTF-8 locale 名：Windows 用 "Chinese"，Linux/macOS 用 "C.UTF-8" 等。
+# 全部失败时静默跳过——此时须在启动 R 前设 LANG=C.UTF-8，见本关 README。
+for (loc in c("Chinese", "C.UTF-8", "zh_CN.UTF-8", "en_US.UTF-8")) {
+  if (nzchar(Sys.setlocale("LC_CTYPE", loc))) break
+}
 ```
 
 ```{r}

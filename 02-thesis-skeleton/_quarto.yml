@@ -28,6 +28,10 @@ format:
     theme: cosmo
     toc: true
   pdf:
+    # 中文 PDF 必须声明 ctex 文档类与 xelatex 引擎（教材 7.6）：缺省的
+    # lualatex + Latin Modern 无中文字体，PDF 能生成但中文全部缺字。
+    documentclass: ctexbook
+    pdf-engine: xelatex
     toc: true
     number-sections: true
   docx:

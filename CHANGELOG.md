@@ -4,6 +4,13 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.0.0/)，版本遵循语义化（本库第一版从 0.x 起）。
 
+## [0.6.1] - 2026-12-23 —— 关 2 PDF 中文缺字与关 3 locale 修复
+
+### 修复
+- 关 2 骨架 `_quarto.yml` 的 pdf 格式补 `documentclass: ctexbook`＋`pdf-engine: xelatex`（教材 7.6 口径）：此前缺省 lualatex 无中文字体，PDF 能生成但中文全部缺字，读者照跑得到中文不可读的 PDF。
+- `verify-all.sh` 关 2 新增 PDF 中文抽检（pdftotext 抽文本核标题），只查产物存在查不出缺字；无 pdftotext 时 SKIP 不误报。
+- 关 3 补 Linux/macOS UTF-8 locale 说明：README 注明渲染前设 `LANG=C.UTF-8`，`index.qmd` setup 块在 Windows `"Chinese"` 之外依次回退 `C.UTF-8`／`zh_CN.UTF-8`／`en_US.UTF-8`。
+
 ## [0.6.0] - 2026-12-22 —— 读者验证后说明书修复
 
 ### 变更

@@ -55,6 +55,13 @@ check "关2 DOCX 产物" bash -c 'test -f "02-thesis-skeleton/_book/示例学位
 if has_tex; then
   check "关2 骨架 PDF" run_in 02-thesis-skeleton quarto render --to pdf
   check "关2 PDF 产物" bash -c 'ls "02-thesis-skeleton/_book/"*.pdf >/dev/null 2>&1'
+  # 只查产物存在查不出中文缺字（缺 ctex 配置时 PDF 照样生成、中文全是 �），
+  # 故抽文本核中文标题；无 pdftotext 时 SKIP 并提示，不误报 FAIL。
+  if command -v pdftotext >/dev/null 2>&1; then
+    check "关2 PDF 中文可读" bash -c 'pdftotext "02-thesis-skeleton/_book/"*.pdf - 2>/dev/null | grep -q "示例学位论文骨架"'
+  else
+    skip "关2 PDF 中文抽检（未检测到 pdftotext，装 poppler 后可抽检中文是否缺字）"
+  fi
 else
   skip "关2 PDF（未检测到 TinyTeX/TeX；需要 PDF 时先 quarto install tinytex）"
 fi
