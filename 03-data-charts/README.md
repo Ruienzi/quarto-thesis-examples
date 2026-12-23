@@ -20,6 +20,8 @@ quarto render index.qmd -P group:18-25        # 换分组参数
 
 > 本机 R 不在 PATH 时，用绝对路径调用：把 `quarto render index.qmd` 换成设置好 PATH 后执行，或先在终端 `export PATH="/c/Program Files/R/R-4.6.1/bin:$PATH"`（Windows Git Bash）再渲染。
 
+> **Linux/macOS 的 UTF-8 locale 前置**：本关 R 代码含中文标识符（如 `使用频率均值`），R 必须以 UTF-8 locale 启动，否则解析报 parse error。`index.qmd` 的 setup 块会依次尝试 `C.UTF-8`／`zh_CN.UTF-8` 等 locale 名，但若系统 locale 本身不是 UTF-8（如默认 POSIX/C），块内切换可能来不及——渲染前先在终端设 `export LANG=C.UTF-8 LC_ALL=C.UTF-8`（或系统已有的 `zh_CN.UTF-8`）再跑上面的命令。Windows 一般无此问题（setup 块切 `"Chinese"`）。
+
 ## 通过标准
 
 - [ ] `index.html`／`index.docx` 生成，正文里出现描述统计表、三线表、Excel 表、柱状图；
